@@ -9,5 +9,40 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192420-76D6-UolaHeisenbergChannelCompressionEquivalence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix integers $2\\le n<d$ and a finite family $M=\\{M_{a\\mid x}\\}$ of POVMs on $\\mathbb{C}^d$. Are the following two conditions equivalent for every such family and every such pair of dimensions?\n\n1. For every isometry $V:\\mathbb{C}^n\\to\\mathbb{C}^d$, the compressed family $\\{V^\\dagger M_{a\\mid x}V\\}$ is jointly measurable.\n2. For every Heisenberg channel $\\Phi:M_d(\\mathbb{C})\\to M_n(\\mathbb{C})$, the image family $\\{\\Phi(M_{a\\mid x})\\}$ is jointly measurable.",
+          "title": "Do Heisenberg channels and subspace compressions give the same measurement compatibility?",
+          "value": "The question asks whether testing only subspace compressions detects every failure of joint measurability obtainable by Heisenberg channels of the same output dimension. The channel formulation is used in the paper’s analysis of steering when the steered party has bounded dimension."
+        },
+        "zh": {
+          "statement": "取整数 $2\\le n<d$，并在 $\\mathbb{C}^d$ 上取一有限正算子值测度（POVM）族 $M=\\{M_{a\\mid x}\\}$。对每个这样的测量族和每对这样的维数，以下两个条件是否等价？\n\n1. 对每个等距嵌入 $V:\\mathbb{C}^n\\to\\mathbb{C}^d$，压缩后的测量族 $\\{V^\\dagger M_{a\\mid x}V\\}$ 都联合可测。\n2. 对每个海森堡信道 $\\Phi:M_d(\\mathbb{C})\\to M_n(\\mathbb{C})$，像测量族 $\\{\\Phi(M_{a\\mid x})\\}$ 都联合可测。",
+          "title": "海森堡信道与子空间压缩给出的量子测量相容性是否等价？",
+          "value": "这道题问，在固定输出维数下，只检验子空间压缩能否检出海森堡信道像中所有联合不可测的情形。论文用信道表述分析被导引方维数受限的量子导引。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roope Uola",
+          "Tristan Kraft",
+          "Sébastien Designolle",
+          "Nikolai Miklin",
+          "Armin Tavakoli",
+          "Juha-Pekka Pellonpää",
+          "Otfried Gühne",
+          "Nicolas Brunner"
+        ],
+        "locator": "§III.A, “Incompressible incompatibility,” p. 3, paragraph beginning “It is worth mentioning that one can modify the concept of incompressible incompatibility”. The question asks whether “this provides a strict subset of measurement assemblages that are compatible in every subspace”.",
+        "path": "README.md",
+        "prior_credit": "Uola et al. posed the general strict-subset question in §III.A. Their Appendix A, Observation 1, exhibits an incompatible qutrit assemblage that becomes compatible under every channel to a qubit. TrureTuring proves the general equivalence in D5.S3.Quantum.QuantumChannels.HeisenbergChannelCompressionEquivalence.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "8e92b7aa5cb5fdd6eff21dbc384830f12fba13da",
+        "sha256": "9b876a458be524589e9858111b325e9a5f63dae59a1febcf8d63cbac83582774"
+      },
+      "state": "preparing",
+      "target_digest": "605fb2b43063edc4d502b147b07fafc74d0d73c7e4464fabf69fb916f31722b3"
+    }
+  }
 }
