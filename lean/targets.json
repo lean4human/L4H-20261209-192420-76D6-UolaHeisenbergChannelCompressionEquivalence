@@ -24,6 +24,30 @@
           "value": "这道题问，在固定输出维数下，只检验子空间压缩能否检出海森堡信道像中所有联合不可测的情形。论文用信道表述分析被导引方维数受限的量子导引。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower target boundary is n = 2, with d ≥ 3. The upper boundary is n = d − 1. The auxiliary zero dimension in complete positivity contributes the vacuous empty-matrix test.",
+        "correspondence": {
+          "conclusion": "Lean asks for both directions between the universal image-compatibility conditions. A parent POVM is selected independently for each image family.",
+          "correspondence": "Orthogonal compression is expressed on C^n using an isometry. The dependent product records joint outcomes, and the matrix-basis construction implements tensor amplification.",
+          "definitions": "POVMs, parent marginalization, orthonormal-coordinate compression and unital completely positive maps correspond to §II Eq. (1), §III Eq. (3), and §V before Eq. (54).",
+          "hypotheses": "Natural dimensions 2 ≤ n < d, finite settings and dependent finite outcomes, and a POVM at each setting are shared between the formulations.",
+          "reviewer": "site-review-QQgfTfnep5c8z_jmYnIea97e7owjxubqJfvZ-vsU1VE",
+          "scope": "The registered question covers all finite families at each fixed n. Taking all allowed n recovers the every-smaller-subspace reading. The Appendix A case is a separate source result.",
+          "source_statement": "The README records the question in §III.A, p. 3, as a fixed-dimensional equivalence of compatibility under every isometric compression and every Heisenberg channel."
+        },
+        "dependencies": "Target.lean imports Mathlib. The optional proof citation is to D5.S3.Quantum.QuantumChannels.HeisenbergChannelCompressionEquivalence.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "Lean uses complex matrices in finite natural dimensions, a finite type of measurement settings, and an arbitrary dependent finite type of outcomes for each setting.",
+        "evidence": {
+          "audit_sha256": "4f1a9ea54246db0ce12f27fb180fd3745c2f01d0ff6473d5bbccd3a3dbe26ef1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "41d6461dfba5555845a8ba27833eedebb561ea5c1a70408bb896d6d309298a4a"
+        },
+        "nonvacuity": "The identity is a valid singleton effect. Coordinate inclusion gives an isometry and its compression gives a unital completely positive channel for all target dimensions.",
+        "preparer": "site-publication-8e92b7aa5cb5fdd6eff21dbc384830f12fba13da",
+        "reviewer": "site-review-QQgfTfnep5c8z_jmYnIea97e7owjxubqJfvZ-vsU1VE",
+        "source_sha256": "9b876a458be524589e9858111b325e9a5f63dae59a1febcf8d63cbac83582774",
+        "target_digest": "605fb2b43063edc4d502b147b07fafc74d0d73c7e4464fabf69fb916f31722b3"
+      },
       "source": {
         "authors": [
           "Roope Uola",
@@ -41,7 +65,7 @@
         "revision": "8e92b7aa5cb5fdd6eff21dbc384830f12fba13da",
         "sha256": "9b876a458be524589e9858111b325e9a5f63dae59a1febcf8d63cbac83582774"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "605fb2b43063edc4d502b147b07fafc74d0d73c7e4464fabf69fb916f31722b3"
     }
   }

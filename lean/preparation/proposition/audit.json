@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest dimensional pair is n = 2 and d = 3. The frozen statement excludes n = 0, n = 1 and n ≥ d.",
+      "clause": "finite-domain",
+      "conclusion": "For each choice of dimensions and each such family, the two universal compatibility tests form a single equivalence.",
+      "definitions": "Fin d indexes the complex input matrices. The dependent type Ω x indexes the outcomes of setting x, and Fintype supplies finiteness.",
+      "dependencies": "Paper §III opens with the dimensional range for compression. Paper §II supplies the finite POVM model and setting and outcome notation.",
+      "hypotheses": "The inequalities 2 ≤ n and n < d apply to the same pair of dimensions in both tests. IsPOVM is assumed at every setting.",
+      "nonvacuity": "A single setting with its single effect equal to the identity gives an admissible POVM family for every allowed pair.",
+      "quantifiers": "The target universally binds the two dimensions before the finite settings, dependent outcome sets, and their entire POVM family.",
+      "scope_and_credit": "The fixed-dimensional finite-family reading follows the registered interpretation of Uola et al., arXiv:2010.04048v2, §§II and III.A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty outcome set at a present setting cannot normalize to the identity in these positive dimensions. Individual zero effects are allowed.",
+      "clause": "povm-effects",
+      "conclusion": "The positivity and normalization are input conditions on M and are also enforced by the same predicate when applied to a parent G.",
+      "definitions": "A POVM is a family of positive semidefinite complex square matrices indexed by a finite outcome type and summing to the identity matrix.",
+      "dependencies": "The definition uses Mathlib complex matrices, matrix positivity and finite sums. The normalization is stated in §II, p. 2, before Eq. (1).",
+      "hypotheses": "The target assumes IsPOVM (M x) for every setting x, with both positive semidefiniteness and the identity sum required.",
+      "nonvacuity": "The singleton family consisting of the identity has positive semidefinite effect and satisfies the finite normalization sum.",
+      "quantifiers": "Each outcome at each setting is covered by positivity, and the normalization sums all outcomes at that setting.",
+      "scope_and_credit": "The effects and per-setting normalization follow the measurement assemblage specified by Uola et al. in §II.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one setting the parent may be identified with that setting’s own POVM. If X is empty, the empty tuple is the unique parent outcome.",
+      "clause": "parent-marginals",
+      "conclusion": "The filtered sum equals the corresponding image effect. The source writes the same equality in reverse order in Eq. (1).",
+      "definitions": "The dependent function type (x : X) → Ω x encodes the product of outcome sets. The filtered sum holds the coordinate for the selected setting fixed.",
+      "dependencies": "The quantified parent and finite filtered sum implement the outcome list and marginalization of §II, Eq. (1).",
+      "hypotheses": "The parent itself must satisfy IsPOVM, including positive semidefinite effects and normalization to the identity in the output dimension.",
+      "nonvacuity": "Taking a single setting with a single identity effect on C^n, a parent with identity at the sole joint outcome satisfies the marginal.",
+      "quantifiers": "Joint measurability requires one parent for each tested image family, and that parent has the required marginal at every setting and outcome.",
+      "scope_and_credit": "The term compatible uses the paper’s joint measurability criterion. The parent witness sits inside each separate isometry or channel test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 and d = 3 the formula tests all two-dimensional subspaces, with arbitrary orthonormal coordinates on each.",
+      "clause": "isometry-compression",
+      "conclusion": "Every isometric compression of the entire family must have a parent POVM. The parent may depend on the chosen isometry.",
+      "definitions": "The matrix V has d rows and n columns. The conjugate transpose Vᴴ expresses the adjoint, and Vᴴ * M x b * V is the compressed effect.",
+      "dependencies": "The range identification changes the unitary and projection expression of §III, Eq. (3), into its n by n matrix in orthonormal coordinates.",
+      "hypotheses": "The equation Vᴴ * V = 1 requires orthonormal columns. A basis for each n-dimensional subspace provides such a matrix.",
+      "nonvacuity": "For each n < d the inclusion into the first n standard coordinates satisfies Vᴴ * V = 1 and instantiates the quantified isometry.",
+      "quantifiers": "For each admissible ambient POVM family, the left side tests every isometry with the selected domain and codomain dimensions.",
+      "scope_and_credit": "This is the every-subspace compatibility condition of Uola et al., §III, on the fixed dimension appearing in the other test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 amplification is the ordinary positivity test. At k = 0 the empty matrix is positive semidefinite and maps to the empty matrix.",
+      "clause": "heisenberg-channel",
+      "conclusion": "For each such map the pointwise family fun x b => Φ (M x b) must have a parent POVM, as required on the right of the target.",
+      "definitions": "Complete positivity ranges over k : ℕ and every positive semidefinite matrix in the source tensor dimension. Amplification is Φ tensor the identity on k by k matrices.",
+      "dependencies": "Paper §III.A states identity preservation and §V before Eq. (54) gives complete positivity. Tensor-product matrix units identify the amplified matrix types.",
+      "hypotheses": "The implication premise enforces Φ 1 = 1 and preservation of positivity at every amplification. The map may change the trace.",
+      "nonvacuity": "An isometry coming from coordinate inclusion gives a completely positive unital map into the output dimension and witnesses the channel domain.",
+      "quantifiers": "The channel test ranges over all complex-linear maps of the displayed input and output dimensions that satisfy complete positivity and unitality.",
+      "scope_and_credit": "The channel has the Heisenberg orientation used by the authors. Appendix A illustrates the qutrit-to-qubit case using the adjoint channel on effects.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Conjoining the fixed-n equivalences over the allowed dimensions gives the formulation with every smaller dimension. The cited theorem supplies the wider range 1 ≤ n ≤ d.",
+      "clause": "equivalence-and-credit",
+      "conclusion": "The biconditional states equality of the two compatibility classes at every fixed dimension and thereby answers the question whether the subset is strict.",
+      "definitions": "The two image families use the same input effects and the same parent-marginal predicate in the selected output matrix dimension.",
+      "dependencies": "The source question is §III.A, p. 3. The fixed TrureTuring declaration result concludes the conjunction of both implication directions as an iff.",
+      "hypotheses": "The source tests finite POVM families in 2 ≤ n < d. Any restriction in §III.A to initially incompatible families leaves the equivalence unchanged because a compatible input parent transports through both kinds of map.",
+      "nonvacuity": "Coordinate compressions are available throughout the dimension range, and an input POVM with one identity effect satisfies the input assumptions.",
+      "quantifiers": "After fixing the same d, n, X, Ω and M, each side universally ranges over its own transformations, with a fresh parent available for each image.",
+      "scope_and_credit": "Uola et al. pose the general question and supply the qutrit-to-qubit example. TrureTuring proves the general fixed-dimensional equivalence at the cited commit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "41d6461dfba5555845a8ba27833eedebb561ea5c1a70408bb896d6d309298a4a",
+  "repository": "lean4human/L4H-20261209-192420-76D6-UolaHeisenbergChannelCompressionEquivalence",
+  "reviewer_operation": "site-review-QQgfTfnep5c8z_jmYnIea97e7owjxubqJfvZ-vsU1VE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s original statement, source paragraph and assumptions account for the dimension range, universally quantified finite family, POVM normalization, joint-outcome parent, isometric compression, all amplified positivity and identity preservation, and both directions of equivalence. These are the obligations in Target.lean. They agree with arXiv:2010.04048v2, §II Eq. (1), §III Eq. (3), the §III.A strict-subset question, and the definition in §V before Eq. (54). The original authors’ Appendix A result is a single qutrit-to-qubit example, and the general equivalence is credited to the pinned TrureTuring result.",
+  "source_digest": "9b876a458be524589e9858111b325e9a5f63dae59a1febcf8d63cbac83582774",
+  "target_id": "proposition"
+}

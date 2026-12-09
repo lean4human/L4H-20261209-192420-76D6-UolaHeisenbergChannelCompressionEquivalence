@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix integers $2\\le n<d$ and a finite family $M=\\{M_{a\\mid x}\\}$ of POVMs on $\\mathbb{C}^d$. Are the following two conditions equivalent for every such family and every such pair of dimensions?",
+      "id": "finite-domain",
+      "lean_fragment": "  ∀ (d n : ℕ), 2 ≤ n → n < d →\n    ∀ (X : Type) [Fintype X] (Ω : X → Type) [∀ x, Fintype (Ω x)]\n      (M : (x : X) → Ω x → Matrix (Fin d) (Fin d) ℂ),\n      (∀ x, UolaSubspaces.IsPOVM (M x)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $X$ of measurement settings and each outcome set $\\Omega_x$ are finite. Each effect $M_{a\\mid x}$ is positive semidefinite, with $\\sum_{a\\in\\Omega_x}M_{a\\mid x}=I_d$.",
+      "id": "povm-effects",
+      "lean_fragment": "def UolaSubspaces.IsPOVM {d : ℕ} {Ω : Type} [Fintype Ω]\n    (M : Ω → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ a, (M a).PosSemidef) ∧ ∑ a, M a = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A family $N=\\{N_{a\\mid x}\\}$ on $\\mathbb{C}^n$ is jointly measurable if there is a parent POVM $(G_{\\mathbf b})_{\\mathbf b\\in\\prod_{x\\in X}\\Omega_x}$ satisfying\n$$\nN_{a\\mid x}=\\sum_{\\mathbf b:\\,b_x=a}G_{\\mathbf b}\n$$\nfor every $x$ and $a\\in\\Omega_x$.",
+      "id": "parent-marginals",
+      "lean_fragment": "def UolaSubspaces.FamilyJointlyMeasurable {d : ℕ} {X : Type} [Fintype X]\n    {Ω : X → Type} [∀ x, Fintype (Ω x)]\n    (M : (x : X) → Ω x → Matrix (Fin d) (Fin d) ℂ) : Prop := by\n  classical\n  exact ∃ G : ((x : X) → Ω x) → Matrix (Fin d) (Fin d) ℂ,\n    UolaSubspaces.IsPOVM G ∧ ∀ x b, (∑ a with a x = b, G a) = M x b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every isometry $V:\\mathbb{C}^n\\to\\mathbb{C}^d$, the compressed family $\\{V^\\dagger M_{a\\mid x}V\\}$ is jointly measurable.",
+      "id": "isometry-compression",
+      "lean_fragment": "      ((∀ V : Matrix (Fin d) (Fin n) ℂ, Vᴴ * V = 1 →\n        UolaSubspaces.FamilyJointlyMeasurable (fun x b => Vᴴ * M x b * V)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Heisenberg channel is a complex-linear map with $\\Phi(I_d)=I_n$ whose amplification $\\Phi\\otimes\\mathrm{id}_{M_k(\\mathbb{C})}$ preserves positive semidefiniteness for every finite auxiliary dimension $k$. Such a map may change the trace.",
+      "id": "heisenberg-channel",
+      "lean_fragment": "/-- The tensor product of a linear map with the identity on k-by-k matrices. -/\nnoncomputable def UolaSubspaces.amplification {d n : ℕ} {R : Type} [CommSemiring R]\n    (Φ : Matrix (Fin d) (Fin d) R →ₗ[R] Matrix (Fin n) (Fin n) R) (k : ℕ) :\n    Matrix (Fin d × Fin k) (Fin d × Fin k) R →ₗ[R]\n      Matrix (Fin n × Fin k) (Fin n × Fin k) R :=\n  let sourceBasis := Matrix.stdBasis R (Fin d) (Fin d)\n  let targetBasis := Matrix.stdBasis R (Fin n) (Fin n)\n  let auxiliaryBasis := Matrix.stdBasis R (Fin k) (Fin k)\n  let coefficients := LinearMap.toMatrix (Module.Basis.tensorProduct sourceBasis auxiliaryBasis)\n    (Module.Basis.tensorProduct targetBasis auxiliaryBasis)\n    (TensorProduct.map Φ (LinearMap.id : Matrix (Fin k) (Fin k) R →ₗ[R] Matrix (Fin k) (Fin k) R))\n  let rows := Equiv.prodProdProdComm (Fin n) (Fin n) (Fin k) (Fin k)\n  let columns := Equiv.prodProdProdComm (Fin d) (Fin d) (Fin k) (Fin k)\n  Matrix.toLin (Matrix.stdBasis R (Fin d × Fin k) (Fin d × Fin k))\n    (Matrix.stdBasis R (Fin n × Fin k) (Fin n × Fin k)) (Matrix.reindex rows columns coefficients)\n\n/-- Complete positivity requires positivity at every finite amplification. -/\ndef UolaSubspaces.IsCompletelyPositive {d n : ℕ} {R : Type} [RCLike R]\n    (Φ : Matrix (Fin d) (Fin d) R →ₗ[R] Matrix (Fin n) (Fin n) R) : Prop :=\n  ∀ (k : ℕ) ⦃A : Matrix (Fin d × Fin k) (Fin d × Fin k) R⦄,\n    A.PosSemidef → (UolaSubspaces.amplification Φ k A).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix integers $2\\le n<d$ and a finite family $M=\\{M_{a\\mid x}\\}$ of POVMs on $\\mathbb{C}^d$. Are the following two conditions equivalent for every such family and every such pair of dimensions?\n\n1. For every isometry $V:\\mathbb{C}^n\\to\\mathbb{C}^d$, the compressed family $\\{V^\\dagger M_{a\\mid x}V\\}$ is jointly measurable.\n2. For every Heisenberg channel $\\Phi:M_d(\\mathbb{C})\\to M_n(\\mathbb{C})$, the image family $\\{\\Phi(M_{a\\mid x})\\}$ is jointly measurable.",
+      "id": "equivalence-and-credit",
+      "lean_fragment": "      ((∀ V : Matrix (Fin d) (Fin n) ℂ, Vᴴ * V = 1 →\n        UolaSubspaces.FamilyJointlyMeasurable (fun x b => Vᴴ * M x b * V)) ↔\n       (∀ Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ,\n        UolaSubspaces.IsCompletelyPositive Φ → Φ 1 = 1 →\n        UolaSubspaces.FamilyJointlyMeasurable (fun x b => Φ (M x b))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8e92b7aa5cb5fdd6eff21dbc384830f12fba13da",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the equivalence of the two universal tests for each admissible pair of dimensions and every finite POVM family, with joint measurability defined by parent marginals.",
+      "credit": "Uola, Kraft, Designolle, Miklin, Tavakoli, Pellonpää, Gühne and Brunner pose the general question and give the qutrit-to-qubit example. The fixed TrureTuring declaration supplies the general equivalence.",
+      "motivation": "A smaller quantum system can lose incompatibility present in the original system. Uola et al. ask whether allowing arbitrary Heisenberg channels to a fixed output dimension imposes a stricter compatibility condition than using subspaces of that dimension.",
+      "statement": "Fix integers $2\\le n<d$ and a finite family $M=\\{M_{a\\mid x}\\}$ of POVMs on $\\mathbb{C}^d$. Are the following two conditions equivalent for every such family and every such pair of dimensions?\n\n1. For every isometry $V:\\mathbb{C}^n\\to\\mathbb{C}^d$, the compressed family $\\{V^\\dagger M_{a\\mid x}V\\}$ is jointly measurable.\n2. For every Heisenberg channel $\\Phi:M_d(\\mathbb{C})\\to M_n(\\mathbb{C})$, the image family $\\{\\Phi(M_{a\\mid x})\\}$ is jointly measurable.",
+      "title": "Do Heisenberg channels and subspace compressions give the same measurement compatibility?"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定一对维数和任意有限 POVM 族，陈述两个全称相容性条件的等价性。联合可测性由一个母 POVM 的各个边缘给出。",
+      "credit": "Uola 等八位作者提出一般问题，并在附录 A 给出三能级系统到量子比特的特例。固定提交中的 TrureTuring 声明给出一般等价性。",
+      "motivation": "压缩到较低维的量子系统可能使原来不相容的测量变得相容。论文作者问，考虑任意海森堡信道是否会使相容性条件比只考虑子空间压缩更严格。",
+      "statement": "取整数 $2\\le n<d$，并在 $\\mathbb{C}^d$ 上取一有限正算子值测度（POVM）族 $M=\\{M_{a\\mid x}\\}$。对每个这样的测量族和每对这样的维数，以下两个条件是否等价？\n\n1. 对每个等距嵌入 $V:\\mathbb{C}^n\\to\\mathbb{C}^d$，压缩后的测量族 $\\{V^\\dagger M_{a\\mid x}V\\}$ 都联合可测。\n2. 对每个海森堡信道 $\\Phi:M_d(\\mathbb{C})\\to M_n(\\mathbb{C})$，像测量族 $\\{\\Phi(M_{a\\mid x})\\}$ 都联合可测。",
+      "title": "海森堡信道与子空间压缩给出的量子测量相容性是否等价？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192420-76D6-UolaHeisenbergChannelCompressionEquivalence",
+  "review_scope": {
+    "boundary_cases": "The lower target boundary is n = 2, with d ≥ 3. The upper boundary is n = d − 1. The auxiliary zero dimension in complete positivity contributes the vacuous empty-matrix test.",
+    "correspondence": {
+      "conclusion": "Lean asks for both directions between the universal image-compatibility conditions. A parent POVM is selected independently for each image family.",
+      "correspondence": "Orthogonal compression is expressed on C^n using an isometry. The dependent product records joint outcomes, and the matrix-basis construction implements tensor amplification.",
+      "definitions": "POVMs, parent marginalization, orthonormal-coordinate compression and unital completely positive maps correspond to §II Eq. (1), §III Eq. (3), and §V before Eq. (54).",
+      "hypotheses": "Natural dimensions 2 ≤ n < d, finite settings and dependent finite outcomes, and a POVM at each setting are shared between the formulations.",
+      "reviewer": "site-review-QQgfTfnep5c8z_jmYnIea97e7owjxubqJfvZ-vsU1VE",
+      "scope": "The registered question covers all finite families at each fixed n. Taking all allowed n recovers the every-smaller-subspace reading. The Appendix A case is a separate source result.",
+      "source_statement": "The README records the question in §III.A, p. 3, as a fixed-dimensional equivalence of compatibility under every isometric compression and every Heisenberg channel."
+    },
+    "dependencies": "Target.lean imports Mathlib. The optional proof citation is to D5.S3.Quantum.QuantumChannels.HeisenbergChannelCompressionEquivalence.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "Lean uses complex matrices in finite natural dimensions, a finite type of measurement settings, and an arbitrary dependent finite type of outcomes for each setting.",
+    "nonvacuity": "The identity is a valid singleton effect. Coordinate inclusion gives an isometry and its compression gives a unital completely positive channel for all target dimensions.",
+    "preparer": "site-publication-8e92b7aa5cb5fdd6eff21dbc384830f12fba13da",
+    "reviewer": "site-review-QQgfTfnep5c8z_jmYnIea97e7owjxubqJfvZ-vsU1VE",
+    "source_sha256": "9b876a458be524589e9858111b325e9a5f63dae59a1febcf8d63cbac83582774",
+    "target_digest": "605fb2b43063edc4d502b147b07fafc74d0d73c7e4464fabf69fb916f31722b3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roope Uola",
+      "Tristan Kraft",
+      "Sébastien Designolle",
+      "Nikolai Miklin",
+      "Armin Tavakoli",
+      "Juha-Pekka Pellonpää",
+      "Otfried Gühne",
+      "Nicolas Brunner"
+    ],
+    "locator": "§III.A, “Incompressible incompatibility,” p. 3, paragraph beginning “It is worth mentioning that one can modify the concept of incompressible incompatibility”. The question asks whether “this provides a strict subset of measurement assemblages that are compatible in every subspace”.",
+    "path": "README.md",
+    "prior_credit": "Uola et al. posed the general strict-subset question in §III.A. Their Appendix A, Observation 1, exhibits an incompatible qutrit assemblage that becomes compatible under every channel to a qubit. TrureTuring proves the general equivalence in D5.S3.Quantum.QuantumChannels.HeisenbergChannelCompressionEquivalence.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "8e92b7aa5cb5fdd6eff21dbc384830f12fba13da",
+    "sha256": "9b876a458be524589e9858111b325e9a5f63dae59a1febcf8d63cbac83582774"
+  },
+  "source_digest": "9b876a458be524589e9858111b325e9a5f63dae59a1febcf8d63cbac83582774",
+  "sources": {
+    "README.md": {
+      "sha256": "9b876a458be524589e9858111b325e9a5f63dae59a1febcf8d63cbac83582774"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\n/-- Finite POVMs have positive semidefinite effects summing to the identity. -/\ndef UolaSubspaces.IsPOVM {d : ℕ} {Ω : Type} [Fintype Ω]\n    (M : Ω → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ a, (M a).PosSemidef) ∧ ∑ a, M a = 1\n\n/-- Joint measurability is the existence of a parent POVM as in Eq. (1). -/\ndef UolaSubspaces.FamilyJointlyMeasurable {d : ℕ} {X : Type} [Fintype X]\n    {Ω : X → Type} [∀ x, Fintype (Ω x)]\n    (M : (x : X) → Ω x → Matrix (Fin d) (Fin d) ℂ) : Prop := by\n  classical\n  exact ∃ G : ((x : X) → Ω x) → Matrix (Fin d) (Fin d) ℂ,\n    UolaSubspaces.IsPOVM G ∧ ∀ x b, (∑ a with a x = b, G a) = M x b\n\n/-- The tensor product of a linear map with the identity on k-by-k matrices. -/\nnoncomputable def UolaSubspaces.amplification {d n : ℕ} {R : Type} [CommSemiring R]\n    (Φ : Matrix (Fin d) (Fin d) R →ₗ[R] Matrix (Fin n) (Fin n) R) (k : ℕ) :\n    Matrix (Fin d × Fin k) (Fin d × Fin k) R →ₗ[R]\n      Matrix (Fin n × Fin k) (Fin n × Fin k) R :=\n  let sourceBasis := Matrix.stdBasis R (Fin d) (Fin d)\n  let targetBasis := Matrix.stdBasis R (Fin n) (Fin n)\n  let auxiliaryBasis := Matrix.stdBasis R (Fin k) (Fin k)\n  let coefficients := LinearMap.toMatrix (Module.Basis.tensorProduct sourceBasis auxiliaryBasis)\n    (Module.Basis.tensorProduct targetBasis auxiliaryBasis)\n    (TensorProduct.map Φ (LinearMap.id : Matrix (Fin k) (Fin k) R →ₗ[R] Matrix (Fin k) (Fin k) R))\n  let rows := Equiv.prodProdProdComm (Fin n) (Fin n) (Fin k) (Fin k)\n  let columns := Equiv.prodProdProdComm (Fin d) (Fin d) (Fin k) (Fin k)\n  Matrix.toLin (Matrix.stdBasis R (Fin d × Fin k) (Fin d × Fin k))\n    (Matrix.stdBasis R (Fin n × Fin k) (Fin n × Fin k)) (Matrix.reindex rows columns coefficients)\n\n/-- Complete positivity requires positivity at every finite amplification. -/\ndef UolaSubspaces.IsCompletelyPositive {d n : ℕ} {R : Type} [RCLike R]\n    (Φ : Matrix (Fin d) (Fin d) R →ₗ[R] Matrix (Fin n) (Fin n) R) : Prop :=\n  ∀ (k : ℕ) ⦃A : Matrix (Fin d × Fin k) (Fin d × Fin k) R⦄,\n    A.PosSemidef → (UolaSubspaces.amplification Φ k A).PosSemidef\n\n/-- Uola et al., arXiv:2010.04048v2, §III.A, strict-subset question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d n : ℕ), 2 ≤ n → n < d →\n    ∀ (X : Type) [Fintype X] (Ω : X → Type) [∀ x, Fintype (Ω x)]\n      (M : (x : X) → Ω x → Matrix (Fin d) (Fin d) ℂ),\n      (∀ x, UolaSubspaces.IsPOVM (M x)) →\n      ((∀ V : Matrix (Fin d) (Fin n) ℂ, Vᴴ * V = 1 →\n        UolaSubspaces.FamilyJointlyMeasurable (fun x b => Vᴴ * M x b * V)) ↔\n       (∀ Φ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ,\n        UolaSubspaces.IsCompletelyPositive Φ → Φ 1 = 1 →\n        UolaSubspaces.FamilyJointlyMeasurable (fun x b => Φ (M x b))))\n",
+    "state": "preparing",
+    "target_digest": "605fb2b43063edc4d502b147b07fafc74d0d73c7e4464fabf69fb916f31722b3"
+  },
+  "target_id": "proposition"
+}
